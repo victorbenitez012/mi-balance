@@ -113,8 +113,10 @@ dialog img{display:block;max-width:96vw;max-height:96vh;border-radius:8px;cursor
   <br>© Victor Benitez
 </div></footer>
 
+<span id="visitas" style="position:absolute;width:1px;height:1px;overflow:hidden"></span>
 <dialog id="zoom"><img alt=""></dialog>
 <script>
+if (location.hostname.endsWith("github.io")) document.getElementById("visitas").innerHTML = '<img src="https://hits.sh/victorbenitez012.github.io/mi-balance.svg?label=visitas&view=total" alt="" width="1" height="1">';
 const dlg = document.getElementById('zoom'), big = dlg.querySelector('img');
 document.querySelectorAll('.shot button').forEach(b => b.onclick = () => {
   const im = b.querySelector('img'); big.src = im.src; big.alt = im.alt; dlg.showModal();

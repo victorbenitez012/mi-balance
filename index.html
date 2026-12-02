@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi balance · app de finanzas personales · Victor Benitez</title>
+<meta name="description" content="App de escritorio para ver cuánta plata tenés, en qué la gastás y cuánto vas a tener. Pesos, dólares y cripto, todo en tu PC.">
+<meta property="og:title" content="Mi balance · finanzas personales en tu PC">
+<meta property="og:description" content="Patrimonio en pesos y dólares, gastos del mes, calendario, proyección, vencimientos y proyectos.">
+<meta property="og:image" content="https://victorbenitez012.github.io/mi-balance/img/resumen.webp">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>💰</text></svg>">
+<!-- © Victor Benitez. Todos los derechos reservados. -->
+<style>
+:root{--bg:#0d1117;--card:#161d27;--line:#243041;--tx:#e6edf3;--tx2:#9aa7b4;--ac:#58d6a6;--ac2:#7cc4ff;
+  --mono:ui-monospace,"Cascadia Code",Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-family:var(--mono);font-weight:700;text-decoration:none}.logo span{color:var(--ac)}
+nav a.vol{color:var(--tx2);text-decoration:none;font-size:15px}nav a.vol:hover{color:var(--tx)}
+.hero{padding:64px 0 36px}
+.kicker{font-family:var(--mono);color:var(--ac);font-size:14px;margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;letter-spacing:-.02em;max-width:760px}
+.lead{color:var(--tx2);font-size:18px;max-width:680px;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-family:var(--mono);font-size:13px;color:var(--tx2);border:1px solid var(--line);border-radius:99px;padding:3px 11px}
+.aviso{margin-top:22px;font-size:14px;color:var(--tx2);border-left:3px solid #8b5cf6;padding:4px 12px}
+.shot{margin:48px 0}
+.shot h2{font-size:22px;letter-spacing:-.01em}
+.shot p{color:var(--tx2);max-width:760px;margin:6px 0 16px}
+.shot button{all:unset;cursor:zoom-in;display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);
+  box-shadow:0 20px 50px -25px #000;transition:transform .2s}
+.shot button:hover{transform:translateY(-2px)}
+.shot button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.shot img{display:block;width:100%;height:auto}
+.idx{font-family:var(--mono);color:var(--ac);font-size:13px}
+.como{border-top:1px solid var(--line);padding:48px 0}
+.como h2{font-size:22px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{font-size:16px;margin-bottom:4px}.card p{color:var(--tx2);font-size:15px}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--tx2);font-size:15px}
+footer a{color:var(--ac2)}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{display:block;max-width:96vw;max-height:96vh;border-radius:8px;cursor:zoom-out}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="https://victorbenitez012.github.io/">victor<span>.benitez</span></a>
+  <a class="vol" href="https://victorbenitez012.github.io/">← Portafolio</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <p class="kicker">// app de escritorio · finanzas personales</p>
+  <h1>💰 Mi balance: cuánta plata tenés, en qué se va y cuánto vas a tener</h1>
+  <p class="lead">La hice para mí, para tener todo junto: bancos, billeteras virtuales, efectivo, dólares y cripto.
+    Todo en pesos y en dólares, al precio del día. Corre en tu propia PC y los datos no salen de ahí.</p>
+  <div class="chips"><span>Python</span><span>SQLite</span><span>JavaScript</span><span>API de Binance</span><span>API de Mercado Pago</span><span>DolarApi</span><span>IA local</span></div>
+  <p class="aviso">Las capturas son de una <b>demo con una persona inventada</b>: ningún número es real.</p>
+</div></header>
+
+<main class="wrap">
+  <section class="shot"><span class="idx">01</span><h2>📊 Resumen</h2>
+    <p>Patrimonio neto en pesos y dólares, cada cuenta con su saldo, y el dólar en cada banco y exchange para saber dónde conviene comprar o vender.</p>
+    <button aria-label="Ampliar captura del Resumen"><img src="img/resumen.webp" alt="Pantalla de resumen: patrimonio neto, cuentas y cotizaciones del dólar" width="2160" height="1350"></button></section>
+
+  <section class="shot"><span class="idx">02</span><h2>💸 Gastos del mes</h2>
+    <p>Cargás un gasto en dos segundos y la app adivina la categoría. El gráfico muestra en qué se fue la plata.</p>
+    <button aria-label="Ampliar captura de Gastos del mes"><img src="img/mes.webp" alt="Gastos del mes con gráfico de torta por categoría" width="2160" height="1350" loading="lazy"></button></section>
+
+  <section class="shot"><span class="idx">03</span><h2>📅 Todos los meses</h2>
+    <p>Un calendario del año: cada cuadradito es un día. Se ve de un vistazo cuándo entró plata y cuándo salió.</p>
+    <button aria-label="Ampliar captura de Todos los meses"><img src="img/meses.webp" alt="Calendario anual de ingresos y gastos por día" width="2160" height="1350" loading="lazy"></button></section>
+
+  <section class="shot"><span class="idx">04</span><h2>📈 Evolución</h2>
+    <p>Controla que lo anotado cierre con lo que tenés de verdad, y muestra cuánto ahorraste cada mes en dólares, para ver si la inflación se lo comió.</p>
+    <button aria-label="Ampliar captura de Evolución"><img src="img/evolucion.webp" alt="Cuadre de cuentas y ahorro mensual en dólares" width="2160" height="1350" loading="lazy"></button></section>
+
+  <section class="shot"><span class="idx">05</span><h2>🔮 Proyección</h2>
+    <p>Cuánto vas a tener mes a mes, con inflación y aumentos. Cambiás un número y se recalcula todo.</p>
+    <button aria-label="Ampliar captura de Proyección"><img src="img/proyeccion.webp" alt="Tabla de proyección mes a mes en pesos y dólares" width="2160" height="1350" loading="lazy"></button></section>
+
+  <section class="shot"><span class="idx">06</span><h2>🧾 Por pagar</h2>
+    <p>Suscripciones, impuestos y servicios con su vencimiento. Apretás "Pagué" y lo anota como gasto y pasa al mes siguiente.</p>
+    <button aria-label="Ampliar captura de Por pagar"><img src="img/porpagar.webp" alt="Lista de vencimientos con botón Pagué" width="2160" height="1350" loading="lazy"></button></section>
+
+  <section class="shot"><span class="idx">07</span><h2>🚀 Proyectos</h2>
+    <p>Módulo opcional: avance de cada proyecto, la próxima tarea y quién la tiene que hacer (vos, la IA u otra persona).</p>
+    <button aria-label="Ampliar captura de Proyectos"><img src="img/proyectos.webp" alt="Panel de proyectos con avance y próximas tareas" width="2160" height="1350" loading="lazy"></button></section>
+
+  <section class="shot"><span class="idx">08</span><h2>🔧 Taller</h2>
+    <p>Módulo opcional: inventario de herramientas y materiales, lo que falta comprar y cuánto se ganó con lo que se vendió.</p>
+    <button aria-label="Ampliar captura del Taller"><img src="img/taller.webp" alt="Inventario del taller con estado y precio de cada cosa" width="2160" height="1350" loading="lazy"></button></section>
+</main>
+
+<section class="como"><div class="wrap">
+  <h2>Cómo está hecha</h2>
+  <div class="grid">
+    <div class="card"><h3>🔒 Privada</h3><p>Servidor local en Python con base SQLite. Nada sube a la nube; solo consulta el precio del dólar.</p></div>
+    <div class="card"><h3>🔗 Conectada</h3><p>Lee saldos de Binance con llave de solo lectura y de Mercado Pago. También importa resúmenes en CSV.</p></div>
+    <div class="card"><h3>🧩 Por módulos</h3><p>Taller, Salud, Proyectos, Perfil y un chat con IA local que se prenden o apagan según quién la use.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  ¿Querés algo así para vos o tu negocio? Escribime desde el <a href="https://victorbenitez012.github.io/#contacto">portafolio</a>.
+  <br>© Victor Benitez
+</div></footer>
+
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+const dlg = document.getElementById('zoom'), big = dlg.querySelector('img');
+document.querySelectorAll('.shot button').forEach(b => b.onclick = () => {
+  const im = b.querySelector('img'); big.src = im.src; big.alt = im.alt; dlg.showModal();
+});
+dlg.onclick = () => dlg.close();
+</script>
+</body>
+</html>
